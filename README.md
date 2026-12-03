@@ -8,8 +8,6 @@ This contains everything you need to run your app locally.
 
 View your app in AI Studio: https://ai.studio/apps/5f6dfbaa-9ead-45a1-99de-c37e971b4d8a
 
-## Run Locally
-
 **Prerequisites:**  [Android Studio](https://developer.android.com/studio)
 
 
