@@ -73,3 +73,4 @@ jobs:
           name: HerCycle ${{ steps.tag.outputs.name }}
           files: hercycle-debug.apk
           generate_release_notes: true
+
