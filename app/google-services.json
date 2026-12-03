@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "909068047711",
+    "project_id": "job-portal-projec",
+    "storage_bucket": "job-portal-projec.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:909068047711:android:43f852a7b393b3760712ea",
+        "android_client_info": {
+          "package_name": "com.aistudio.hercycle.qmkzpw"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "909068047711-sbr2klothlg09lrnkfdma4irbe1rfl9e.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.hercycle.qmkzpw",
+            "certificate_hash": "ebc06725adf9e4d026bd3a566f2d9aef46da980c"
+          }
+        },
+        {
+          "client_id": "909068047711-98rb6mq45rqcm0fc1ruetgqpe4o3l2l9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCRjMB2rJrQ7RBP5c2UpSEigIUT6m1urzM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "909068047711-98rb6mq45rqcm0fc1ruetgqpe4o3l2l9.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

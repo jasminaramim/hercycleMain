@@ -1,0 +1,1132 @@
+# **HerCycle – Advanced Flutter App Development Specification**
+
+[Dreamina AI Logo Concept Test: Mascots, App Icons, Wordmarks, and Limits](https://images.openai.com/static-rsc-4/4Qqzr0GetsculTLrq4sNurD0bKMmjo70oyc1UpR9onZH2gYTqXXCzVElk7Vn-h6_z43QTM0YMWwm7Tg9mwvGX-_w_-Q8Z0m8e_odp3xiJQHlY8D_KK1X8UFlZaK2Aw9R0HzKbeXZvO7ObQPCfJxAZgssejV5TFr0SbC3MpwOarI?purpose=inline)
+
+# **HerCycle**
+
+**Period & Women's Wellness Tracker**
+
+Advanced Development Edition
+
+Android • iOS • Offline • Cloud Sync • Premium
+
+তোমার সিদ্ধান্ত অনুযায়ী HerCycle হবে একটি commercial-ready menstrual health tracking application। শুধু Period Date Tracker নয়, এটি হবে একটি complete women's wellness platform.
+
+আমার recommendation হলো প্রথমে একটি শক্তিশালী offline-first architecture তৈরি করা, তারপর Firebase Cloud Sync এবং Subscription যুক্ত করা। এতে ইন্টারনেট না থাকলেও অ্যাপের মূল ফিচারগুলো কাজ করবে।
+
+## **1. Final technology stack**
+
+| Component            | Technology                      |
+| -------------------- | ------------------------------- |
+| Mobile framework     | Flutter + Dart                  |
+| Architecture         | Clean Architecture              |
+| State management     | Pure BLoC                       |
+| Local database       | Isar                            |
+| Authentication       | Firebase Auth                   |
+| Cloud database       | Cloud Firestore                 |
+| File storage         | Firebase Storage (optional)     |
+| Push notifications   | Firebase Cloud Messaging        |
+| Local notifications  | flutter_local_notifications     |
+| Subscriptions        | RevenueCat                      |
+| Payments             | Apple App Store + Google Play   |
+| Charts               | fl_chart                        |
+| Navigation           | GoRouter                        |
+| Dependency injection | get_it                          |
+| Secure storage       | flutter_secure_storage          |
+| Connectivity         | connectivity_plus               |
+| Testing              | Flutter Test + Integration Test |
+
+**Important:** Cloud sync হবে optional। User চাইলে account ছাড়াই local mode-এ অ্যাপ ব্যবহার করতে পারবে।
+
+## **2. Complete app modules**
+
+[Rise, Period Tracker](https://images.openai.com/static-rsc-4/jMYuTQC3mfUFA7ljd8ttHFduiso7iZDxjLQZwF17LogEY82_GBa9WjleJYFWFaa7m2bKLBseAhO4qpo0wAmryLZF4GaP6EAjKC4HZ_i9R3MsIZH2OW8OBaLs2tzHkf9pfdWY32v61MRcSjtfcvnFCL9YS2UZolK2FvG2Ht7C6og?purpose=inline)
+
+**01. Home Dashboard**
+
+- Next period countdown
+- Current cycle day
+- Current cycle phase
+- Estimated ovulation
+- Fertile window
+- Quick period logging
+- Daily wellness tips
+
+[Luna Flow - Period Calendar - App de Salud y forma física | MWM](https://images.openai.com/static-rsc-4/9zUWdmcgMoCeKIc9tMksmOC4D1fBqc1UmCqyYNNXmvPdzHzOKNI0M66_DKI8AC1jCgRI5kp7VnxkebnsdmdQpSu3McClIyRTzmzPp2nY-uL9bJBbQGDmJrTEMlm4Q4leMLcBy3H1exnXBTRHzN0LSVW0BBAib35IdMGLFKscN2M?purpose=inline)
+
+**02. Smart Period Calendar**
+
+- Monthly and weekly views
+- Actual and predicted periods
+- Fertile window
+- Ovulation estimate
+- Previous cycle history
+- Date editing
+
+[Ayla: Private Period & Pregnancy Tracker App | On-Device AI & Offline](https://images.openai.com/static-rsc-4/enD80qu9qmPhVtzSKPWjMFYlMyoXPgpmoPXZQ40_PY_IeLZLlah6v-VjpW-oXEyCLoq1n-VnMOp9iEtT_50mMlYT2RaNiYofSkDLMYJc2hw_RHORYkPrFH7XHfMrcshdWnq4qjyqNAqXwHN_tXP6ri5t27RWZ390yQwiphGTDa8?purpose=inline)
+
+**03. Daily Health Journal**
+
+- Flow intensity
+- Symptoms
+- Mood
+- Pain scale
+- Discharge tracking
+- Sleep and energy
+- Custom notes
+
+[Period Tracker & Fertility Calendar | Free Download](https://images.openai.com/static-rsc-4/-7XrT6PTqkNAyJSqwXdG74Dzg-fL04XLcq4qTg-kuQK1NEi5N4myLVXKdFS5Wntt2Dn2Fcps9FcnkCISDW3tRefraFKd8jpNVZSG9h90Rl689B4eQtOA9ODw_nUw_0SZ_WzrN228jJ2Cg0_zgWtKFYuD_z3WPkfQU4xPOa8ykEI?purpose=inline)
+
+**04. Cycle Insights**
+
+- Average cycle duration
+- Period duration
+- Cycle regularity
+- Historical charts
+- Symptom trends
+- Monthly reports
+
+[Mobile App Design   UI UX Femtech Nutrition Paywall Design by Anna  (asol_design) on Dribbble](https://images.openai.com/static-rsc-4/IIhZ6OR6Bz0pqgkGy7kAyYE1QSihNebYNghvonBfVseCEXiShXAttJMb0GGLUb5myBldo4cG-hjBi6pJ8aEm-6UIemnjvAaMs6oyMFIgvv7k3vqP-ysa8ierOx5doxtBsV9qy9QUw87rs9Om1jIq2H32hUlsFdSGkZgxnOaKb9k?purpose=inline)
+
+**05. Premium Membership**
+
+- Advanced cycle insights
+- Detailed reports
+- Unlimited history
+- Custom reminders
+- Advanced wellness content
+- Cloud backup and sync
+
+## **3. Free vs Premium feature planning**
+
+| Features                | Free | Premium |
+| ----------------------- | ---- | ------- |
+| Period tracking         |      |         |
+| Calendar                |      |         |
+| Basic predictions       |      |         |
+| Daily symptom logging   |      |         |
+| Basic insights          |      |         |
+| Advanced analytics      | —    |         |
+| PDF reports             | —    |         |
+| Unlimited history       | —    |         |
+| Advanced reminders      | —    |         |
+| Premium wellness guides | —    |         |
+
+**Privacy rule:** Basic period tracking, data export and deletion must never be locked behind a subscription. Cloud backup should have a clearly communicated free/premium policy.
+
+## **4. Application navigation structure**
+
+**HerCycle App**
+
+Splash → Onboarding → Authentication (optional)
+
+**Main Dashboard**
+
+Home • Calendar • Log • Insights • Profile
+
+**Home**
+
+Cycle Overview, Tips
+
+**Calendar**
+
+Period History, Predictions
+
+**Log**
+
+Flow, Mood, Symptoms
+
+**Insights**
+
+Analytics, Reports
+
+**Profile**
+
+Settings, Privacy
+
+**Premium**
+
+Plans, Subscription
+
+## **5. Database architecture**
+
+Local database হবে primary source of truth। Cloud database-এর সঙ্গে synchronization হবে background-এ।
+
+প্রধান collections / entities:
+
+| Entity        | Important fields                 |
+| ------------- | -------------------------------- |
+| UserProfile   | id, name, email, timezone        |
+| CycleSettings | averageCycleLength, periodLength |
+| PeriodRecord  | startDate, endDate, flow         |
+| DailyLog      | date, symptoms, mood, pain       |
+| CycleHistory  | startDate, endDate, duration     |
+| Reminder      | type, enabled, scheduledTime     |
+| Subscription  | entitlement, expiry, status      |
+| SyncMetadata  | lastSyncedAt, updatedAt          |
+
+### **Offline + Cloud Sync workflow**
+
+1. User কোনো data add করলে প্রথমে local database-এ save হবে।
+2. Internet না থাকলে pending sync queue-তে থাকবে।
+3. Internet ফিরে এলে background synchronization হবে।
+4. প্রতিটি record-এর unique ID থাকবে।
+5. Updated timestamp এবং deletion tombstone ব্যবহার হবে।
+6. Conflict হলে last-write-wins-এর পাশাপাশি গুরুত্বপূর্ণ period records-এর জন্য conflict review রাখা হবে।
+7. Logout করলে local data স্বয়ংক্রিয়ভাবে delete করা হবে না; user-কে পরিষ্কারভাবে জানাতে হবে।
+
+## **6. Premium subscription architecture**
+
+[AI-Powered Cycle Tracker | Wellness Mobile App Design :: Behance](https://images.openai.com/static-rsc-4/8hhrvE9HwI1F6rp4-_unJb5eRRgxCuS4EvHRnaeJINxqMuwGPD6ggYnH6n-VTJo1XT4f40rvDZ9Z_phGjn0rbkV3g23EthVazra4b177D-01TP9U-jRZz5ev7KJ-NANLP6fJkH_o809y-hyAXSnaROan8SKpYw9EURdqFn17M-Q?purpose=inline)
+
+[behance.net](https://www.behance.net/gallery/237809697/AI-Powered-Cycle-Tracker-Wellness-Mobile-App-Design?utm_source=chatgpt.com)
+
+RevenueCat দিয়ে subscription management করবে।
+
+- Monthly Premium
+- Yearly Premium
+- Free trial (optional, store eligibility অনুযায়ী)
+- Restore Purchases
+- Manage Subscription
+- Subscription Expiration
+- Entitlement Verification
+
+RevenueCat entitlement identifier: `premium`
+
+Subscription status শুধু local preference দিয়ে নির্ধারণ করা যাবে না। RevenueCat customer info এবং server-side entitlement verification ব্যবহার করতে হবে।
+
+## **7. Advanced development prompt**
+
+নিচের prompt-টি Cursor / Claude Code / ChatGPT Coding Agent-এ ব্যবহার করার জন্য তৈরি। এটি পুরো project architecture, UI, database, cloud sync, subscription, testing এবং deployment নির্দেশনা অন্তর্ভুক্ত করে।
+
+# MASTER DEVELOPMENT PROMPT: HERCYCLE
+
+## Professional Flutter Period Tracker & Women's Wellness Application
+
+Act as a Senior Flutter Engineer, Software Architect, UI/UX Designer, Firebase Engineer, and Mobile Application Security Specialist.
+
+Your task is to develop a complete, production-ready mobile application named **HerCycle**.
+
+HerCycle is a premium menstrual cycle tracking and women's wellness application for Android and iOS.
+
+The application must have:
+
+- Beautiful premium UI/UX.
+- Offline-first functionality.
+- Firebase cloud synchronization.
+- Free and Premium subscription plans.
+- Accurate and transparent cycle estimation.
+- Secure personal health data management.
+- Scalable architecture.
+- Fully functional features.
+
+Do not create a simple UI prototype. Build a real, functional mobile application.
+
+---
+
+# PHASE 1: TECHNOLOGY STACK
+
+Use the following technologies:
+
+Frontend:
+
+- Flutter
+- Dart
+- Material Design 3
+- Responsive layouts
+- Custom animations
+
+Architecture:
+
+- Clean Architecture
+- Feature-first folder structure
+- Repository pattern
+- Dependency injection
+
+State Management:
+
+- flutter_bloc
+- Pure BLoC
+- Events and States
+- Do not use Cubit
+
+Local Storage:
+
+- Isar or another maintained, compatible local database
+- SharedPreferences for non-sensitive preferences
+- Flutter Secure Storage for sensitive credentials
+
+Backend:
+
+- Firebase Authentication
+- Cloud Firestore
+- Firebase Cloud Messaging
+- Firebase Cloud Functions where required
+
+Other Packages:
+
+- go_router
+- get_it
+- fl_chart
+- table_calendar
+- flutter_local_notifications
+- connectivity_plus
+- purchases_flutter (RevenueCat)
+- intl
+- uuid
+
+Use compatible, maintained package versions. Verify platform compatibility before implementation.
+
+---
+
+# PHASE 2: BRANDING AND UI DESIGN
+
+App Name: HerCycle
+
+Tagline:\
+"Understand Your Cycle, Understand Your Body."
+
+Design Style:
+
+- Premium feminine wellness.
+- Minimalist interface.
+- Elegant rounded cards.
+- Soft gradients.
+- Modern typography.
+- Smooth page transitions.
+- Beautiful icons.
+- Subtle animations.
+
+Color Palette:
+
+Primary: #E85D9E\
+Secondary: #B76AE5\
+Background: #FFF7FB\
+Card: #FFFFFF\
+Text: #332333\
+Soft Pink: #FCE4EF\
+Purple: #8B5CF6
+
+Create:
+
+- Splash screen.
+- Onboarding screens.
+- Authentication screens.
+- Main dashboard.
+- Calendar.
+- Period logging.
+- Insights.
+- Wellness.
+- Premium paywall.
+- Profile and settings.
+
+Support:
+
+- Light mode.
+- Dark mode.
+- System theme.
+
+Design must be consistent across all screens.
+
+---
+
+# PHASE 3: ONBOARDING
+
+Create an interactive onboarding experience.
+
+Screen 1:\
+Welcome to HerCycle.
+
+Screen 2:\
+Explain menstrual cycle tracking.
+
+Screen 3:\
+Ask the user for the first day of their last period.
+
+Screen 4:\
+Ask average period duration.
+
+Screen 5:\
+Ask average cycle duration.
+
+Screen 6:\
+Ask whether the cycle is regular or irregular.
+
+Screen 7:\
+Ask notification preferences.
+
+Screen 8:\
+Complete onboarding.
+
+Allow users to skip optional questions.
+
+Provide clear explanations about why each piece of information is requested.
+
+Do not require registration.
+
+Allow users to use the application in guest/offline mode.
+
+---
+
+# PHASE 4: AUTHENTICATION
+
+Implement Firebase Authentication.
+
+Methods:
+
+- Email and Password.
+- Google Sign-In.
+- Apple Sign-In.
+- Guest Mode.
+
+Features:
+
+- Registration.
+- Login.
+- Forgot Password.
+- Email Verification.
+- Logout.
+- Account Deletion.
+
+Guest users must have access to core period tracking.
+
+Provide an account upgrade flow to synchronize existing guest data with a registered account.
+
+Prevent duplicate records during guest account migration.
+
+---
+
+# PHASE 5: HOME DASHBOARD
+
+Create a beautiful dashboard.
+
+Display:
+
+1. Greeting.
+2. Profile avatar.
+3. Current cycle day.
+4. Next period countdown.
+5. Predicted period date.
+6. Current cycle phase.
+7. Estimated ovulation.
+8. Fertile window.
+9. Today's health summary.
+10. Quick logging button.
+11. Daily wellness tips.
+
+Create a large circular cycle progress visualization.
+
+Example:
+
+"Your next period is estimated in 8 days."
+
+"Today is Cycle Day 20."
+
+"Your cycle phase: Luteal Phase."
+
+Clearly distinguish estimated dates from confirmed period records.
+
+Dashboard must update automatically after new logs.
+
+---
+
+# PHASE 6: SMART PERIOD CALENDAR
+
+Create an advanced interactive monthly calendar.
+
+Color indicators:
+
+- Actual period: Pink.
+- Predicted period: Light Pink.
+- Fertile window: Purple.
+- Estimated ovulation: Deep Purple.
+- Selected date: Highlighted border.
+
+Features:
+
+- Monthly navigation.
+- Weekly navigation.
+- Select date.
+- Add period.
+- Edit period.
+- Delete period.
+- View period history.
+- View daily logs.
+- View predicted dates.
+- Display calendar legend.
+
+Calendar must work offline.
+
+All calendar data must come from the database.
+
+---
+
+# PHASE 7: PERIOD TRACKING
+
+Create a complete period logging system.
+
+Input fields:
+
+- Period start date.
+- Period end date.
+- Flow intensity.
+- Symptoms.
+- Mood.
+- Pain intensity.
+- Notes.
+
+Flow options:
+
+- Light.
+- Medium.
+- Heavy.
+- Very Heavy.
+
+Allow users to:
+
+- Start a period.
+- End a period.
+- Edit previous periods.
+- Delete incorrect records.
+- Record missed periods.
+- View previous records.
+
+Validate dates and prevent impossible date ranges.
+
+Support ongoing periods with an optional end date.
+
+---
+
+# PHASE 8: DAILY HEALTH JOURNAL
+
+Create a daily health tracking feature.
+
+Symptoms:
+
+- Cramps.
+- Headache.
+- Back Pain.
+- Acne.
+- Bloating.
+- Fatigue.
+- Breast Tenderness.
+- Nausea.
+- Insomnia.
+- Dizziness.
+
+Mood:
+
+- Happy.
+- Sad.
+- Anxious.
+- Calm.
+- Irritated.
+- Energetic.
+
+Additional tracking:
+
+- Pain level: 0–10.
+- Energy level.
+- Sleep duration.
+- Water intake.
+- Discharge observations.
+- Personal notes.
+
+Users can save multiple daily entries.
+
+All information must be editable.
+
+---
+
+# PHASE 9: CYCLE CALCULATION ENGINE
+
+Build an independent, reusable cycle calculation service.
+
+Implement:
+
+1. Average cycle length.
+2. Average period duration.
+3. Predicted next period.
+4. Estimated ovulation.
+5. Estimated fertile window.
+6. Current cycle day.
+7. Cycle phase estimation.
+8. Cycle regularity analysis.
+
+Calculation rules:
+
+- Cycle length is calculated from the first day of one period to the first day of the next.
+- Use valid historical cycle records.
+- Use rolling averages with appropriate handling of outliers.
+- Do not assume every user has a 28-day cycle.
+- Estimate ovulation approximately 14 days before the predicted next period, while explaining the uncertainty.
+- Estimate the fertile window using a clearly documented model.
+- Handle irregular cycles.
+- Handle insufficient historical records.
+- Do not generate misleading predictions when data is insufficient.
+
+Use DateTime carefully.
+
+Normalize dates to calendar dates and handle timezone and daylight-saving differences.
+
+Do not treat period predictions as medical diagnoses or contraception.
+
+Write unit tests for all calculation scenarios.
+
+---
+
+# PHASE 10: CYCLE INSIGHTS AND ANALYTICS
+
+Create an advanced analytics section.
+
+Display:
+
+- Average cycle duration.
+- Average period duration.
+- Shortest cycle.
+- Longest cycle.
+- Cycle regularity.
+- Period history.
+- Flow trends.
+- Symptom frequency.
+- Mood trends.
+- Monthly health reports.
+
+Use fl_chart.
+
+Create:
+
+- Line charts.
+- Bar charts.
+- Statistics cards.
+- Historical comparisons.
+
+Premium users can access advanced analytics.
+
+Free users must retain access to basic insights.
+
+---
+
+# PHASE 11: NOTIFICATIONS AND REMINDERS
+
+Implement local notifications and optional push notifications.
+
+Notification types:
+
+- Upcoming period.
+- Estimated ovulation.
+- Estimated fertile window.
+- Daily health reminders.
+- Hydration reminders.
+- Custom medicine reminders.
+
+Allow users to:
+
+- Enable/disable reminders.
+- Set notification time.
+- Customize notification content.
+- Select notification types.
+- Configure quiet hours.
+
+Recalculate scheduled notifications whenever cycle data changes.
+
+Do not display sensitive period information on the lock screen by default.
+
+Provide privacy-friendly notification text.
+
+---
+
+# PHASE 12: WELLNESS AND EDUCATION
+
+Create a wellness content section.
+
+Categories:
+
+- Menstrual health.
+- Nutrition.
+- Exercise.
+- Hydration.
+- Sleep.
+- Mental wellness.
+- Self-care.
+
+Content must be informative and medically responsible.
+
+Do not present unverified medical claims.
+
+Clearly indicate when users should seek professional medical advice.
+
+Allow administrators to update educational content through a future backend content management system.
+
+---
+
+# PHASE 13: OFFLINE DATABASE
+
+Implement offline-first data management.
+
+Local database must be the primary source of truth.
+
+All important operations must work without internet:
+
+- Period logging.
+- Calendar.
+- Symptoms.
+- Mood.
+- Notes.
+- Insights.
+- Reminders.
+
+Create repositories for every feature.
+
+Use unique IDs.
+
+Include:
+
+- createdAt.
+- updatedAt.
+- deletedAt.
+- syncStatus.
+- userId.
+
+Use deletion tombstones for synchronization.
+
+Do not delete local data automatically when users log out.
+
+---
+
+# PHASE 14: FIREBASE CLOUD SYNC
+
+Implement secure Firebase Cloud Sync.
+
+Features:
+
+- User-specific cloud records.
+- Background synchronization.
+- Offline queue.
+- Retry mechanism.
+- Conflict detection.
+- Duplicate prevention.
+- Last synchronized timestamp.
+- Manual synchronization.
+- Account migration.
+
+Synchronization workflow:
+
+1. Save locally.
+2. Mark the record as pending synchronization.
+3. Detect internet connectivity.
+4. Upload pending records.
+5. Download remote updates.
+6. Resolve conflicts.
+7. Update synchronization status.
+
+Use deterministic document IDs.
+
+Never trust client-side user IDs without server-side authorization.
+
+Implement Firestore Security Rules.
+
+A user must never access another user's private cycle records.
+
+Use Firebase Cloud Functions for trusted server-side operations when necessary.
+
+Avoid logging personal health information.
+
+---
+
+# PHASE 15: FREE AND PREMIUM SUBSCRIPTION
+
+Integrate RevenueCat.
+
+Entitlement identifier:\
+premium
+
+Subscription products:
+
+- hercycle_premium_monthly
+- hercycle_premium_yearly
+
+Optional:
+
+- Free trial.
+
+Premium features:
+
+- Advanced analytics.
+- Detailed historical reports.
+- PDF reports.
+- Advanced reminders.
+- Premium wellness guides.
+- Extended history.
+- Additional personalization.
+
+Free features:
+
+- Basic period tracking.
+- Calendar.
+- Basic predictions.
+- Daily symptoms.
+- Mood logging.
+- Basic insights.
+- Local data storage.
+
+Subscription screens:
+
+1. Premium introduction.
+2. Feature comparison.
+3. Monthly plan.
+4. Yearly plan.
+5. Purchase confirmation.
+6. Restore purchases.
+7. Manage subscription.
+8. Subscription status.
+
+Implement:
+
+- RevenueCat offerings.
+- Customer information.
+- Entitlement verification.
+- Purchase flow.
+- Restore flow.
+- Expiration handling.
+- Grace period handling where supported.
+
+Never assume a subscription is active based only on local storage.
+
+Verify purchases using RevenueCat and trusted server-side entitlement information.
+
+Include a subscription policy and links to privacy policy and terms.
+
+Follow Google Play and Apple App Store subscription rules.
+
+---
+
+# PHASE 16: PRIVACY AND SECURITY
+
+This application processes sensitive personal health information.
+
+Implement privacy by design.
+
+Requirements:
+
+- Secure local storage where appropriate.
+- Encrypted network communication.
+- Firebase Security Rules.
+- User-specific data isolation.
+- Secure authentication.
+- Minimal data collection.
+- No sensitive information in analytics logs.
+- No unnecessary third-party data sharing.
+- Account deletion.
+- Data export.
+- Cloud data deletion.
+- Clear privacy policy.
+- Consent management.
+
+Allow users to:
+
+- Export personal tracking data.
+- Delete their tracking history.
+- Delete their cloud account.
+- Use offline mode without registration.
+
+Do not lock privacy controls or personal data deletion behind Premium.
+
+---
+
+# PHASE 17: PROFILE AND SETTINGS
+
+Create a professional settings section.
+
+Options:
+
+- Edit profile.
+- Cycle settings.
+- Period duration.
+- Average cycle duration.
+- Notification settings.
+- Theme selection.
+- Language selection.
+- Subscription management.
+- Restore purchases.
+- Cloud synchronization.
+- Data export.
+- Delete personal data.
+- Privacy policy.
+- Terms of service.
+- Contact support.
+- About HerCycle.
+
+Support localization architecture for English and Bangla.
+
+---
+
+# PHASE 18: PROJECT ARCHITECTURE
+
+Use this folder structure:
+
+lib/
+
+app/\
+app.dart\
+router.dart\
+bootstrap.dart
+
+core/\
+constants/\
+theme/\
+errors/\
+extensions/\
+utils/\
+services/\
+network/\
+database/\
+security/
+
+features/
+
+```
+onboarding/
+  data/
+  domain/
+  presentation/
+
+authentication/
+  data/
+  domain/
+  presentation/
+
+dashboard/
+  data/
+  domain/
+  presentation/
+
+calendar/
+  data/
+  domain/
+  presentation/
+
+period_tracking/
+  data/
+  domain/
+  presentation/
+
+daily_journal/
+  data/
+  domain/
+  presentation/
+
+cycle_engine/
+  data/
+  domain/
+  presentation/
+
+insights/
+  data/
+  domain/
+  presentation/
+
+notifications/
+  data/
+  domain/
+  presentation/
+
+wellness/
+  data/
+  domain/
+  presentation/
+
+subscription/
+  data/
+  domain/
+  presentation/
+
+cloud_sync/
+  data/
+  domain/
+  presentation/
+
+profile/
+  data/
+  domain/
+  presentation/
+```
+
+shared/\
+widgets/\
+models/\
+components/
+
+injection_container.dart\
+main.dart
+
+Each feature must have:
+
+- Models.
+- Repository interfaces.
+- Repository implementations.
+- Data sources.
+- BLoC.
+- Events.
+- States.
+- Screens.
+- Reusable widgets.
+
+Use Pure BLoC everywhere.
+
+Do not use Cubit.
+
+---
+
+# PHASE 19: TESTING
+
+Write comprehensive tests.
+
+Unit Tests:
+
+- Cycle calculation.
+- Period predictions.
+- Ovulation estimation.
+- Fertile window estimation.
+- Irregular cycles.
+- Date validation.
+- Subscription access rules.
+- Sync conflict resolution.
+
+Widget Tests:
+
+- Onboarding.
+- Dashboard.
+- Calendar.
+- Period logging.
+- Daily journal.
+- Premium paywall.
+
+Integration Tests:
+
+- Complete onboarding.
+- Guest mode.
+- Period logging.
+- Offline operation.
+- Firebase login.
+- Cloud synchronization.
+- Subscription purchase and restoration.
+
+Test on both Android and iOS.
+
+---
+
+# PHASE 20: FINAL DELIVERABLES
+
+Deliver:
+
+1. Complete Flutter source code.
+2. Full project folder architecture.
+3. pubspec.yaml.
+4. All screens and reusable widgets.
+5. Pure BLoC implementations.
+6. Local database implementation.
+7. Firebase integration.
+8. Cloud synchronization.
+9. RevenueCat subscription integration.
+10. Local notifications.
+11. Cycle calculation engine.
+12. Privacy and security implementation.
+13. Unit tests.
+14. Widget tests.
+15. Integration tests.
+16. Firebase configuration instructions.
+17. RevenueCat configuration instructions.
+18. Android build instructions.
+19. iOS build instructions.
+20. Complete README documentation.
+
+Create a .env.example or equivalent configuration template for non-secret configuration.
+
+Never commit Firebase service account credentials, private API keys, or signing credentials.
+
+---
+
+# DEVELOPMENT RULES
+
+IMPORTANT:
+
+1. Develop the project feature by feature.
+2. Do not generate fake buttons.
+3. Do not use hardcoded dashboard statistics.
+4. Connect all screens to real application data.
+5. All forms must have validation.
+6. All data must persist after restarting the application.
+7. Offline mode must work correctly.
+8. Cloud sync must not create duplicate records.
+9. All BLoC states must handle loading, success, empty and error conditions.
+10. All navigation must work.
+11. All subscription screens must be functional.
+12. Implement appropriate error handling.
+13. Maintain clean and reusable code.
+14. Verify package compatibility.
+15. Run flutter analyze and flutter test.
+16. Fix all build errors before considering the project complete.
+
+Do not generate the entire application as one huge code file.
+
+First create the architecture, then implement each feature in separate files.
+
+After each phase:
+
+- Review the code.
+- Run tests.
+- Fix errors.
+- Verify functionality.
+- Continue to the next phase.
+
+FINAL GOAL:
+
+Deliver HerCycle as a polished, production-ready Flutter application that can be prepared for publication on Google Play Store and Apple App Store.
+
+The application must feel like a professional women's wellness product, not a basic student project.
+
+## **8. Recommended development roadmap**
+
+একবারে পুরো অ্যাপ generate না করে নিচের ধাপে কাজ করো।
+
+1. **Phase 1 — Foundation**
+
+   Flutter setup, theme, architecture, routing, Pure BLoC, dependency injection.
+2. **Phase 2 — Core Tracking**
+
+   Onboarding, Dashboard, Calendar, Period Logging, Symptoms.
+3. **Phase 3 — Intelligence**
+
+   Cycle Engine, Predictions, Insights, Analytics.
+4. **Phase 4 — Backend**
+
+   Firebase Auth, Firestore, Offline Sync, Security Rules.
+5. **Phase 5 — Monetization**
+
+   RevenueCat, Free/Premium plans, Paywall, Restore Purchases.
+6. **Phase 6 — Finalization**
+
+   Notifications, Testing, Performance, Android/iOS Release.
+
+## **9. Suggested visual direction**
+
+[Myflo Period Tracker App by MindInventory UI/UX for MindInventory on Dribbble](https://images.openai.com/static-rsc-4/y9orC5gtfcW_IeCPdZ4NcAZXak4ng77SDYmL1Je8fkxthyAad5xTwYTgOt_tV_Avl2nbkU5iXlRAB2ZP8eE1TtEq1QxpehR8B5bTzJSqIh3yyhowIJfLFSA02cWx6qYGwV9EJykbtsxQfEOW0_udv_Wqer3APy4_5BwBywx-n3Q?purpose=inline)
+
+[period tracker mobile app by UI Tapu  on Dribbble](https://images.openai.com/static-rsc-4/90q0GvpVf-UlqhRWeYyIPyC41dVrp1O-xLpJ-E3RuLlJcqlJuCffBfqiok0m5RI-TKzwIAwzLaqITBSYZ8ytLIUCTB3h-IxBkK40hCDwz4IHjcBk2UN9biXG_4---cqfVei33K_viHI-silLWsOlrd93IV15EJ134v8k5QZ4VbQ?purpose=inline)
+
+[Womens Health App designs, themes, templates and downloadable graphic elements on Dribbble](https://images.openai.com/static-rsc-4/B8C67gnfi1okCYfTsSZcgDuVSXeZmbsGUDbb1Vj_-LSxw9XB5fPVzZ9yx5IgAZ9kqFe8OSoMPM2JQrqeYXPHoI3Yy8X0o19hBtFsDt1Gufkdv5ZF63kFw6f8dQZqcYH3qD227bssxhIia7lVmPMvLhn_xSK6qsWuqwZT8V_jmSI?purpose=inline)
+
+16
+
+## **10. Final technical recommendations**
+
+আমার মতে, তিনটি বিষয়ে বিশেষ গুরুত্ব দেবে:
+
+1. **Offline-first:** Period tracking যেন কখনো internet-এর ওপর নির্ভরশীল না হয়।
+2. **Privacy:** Period data অত্যন্ত ব্যক্তিগত। User-এর অনুমতি ছাড়া অন্য কোনো user বা service যেন এই তথ্য দেখতে না পারে।
+3. **Prediction accuracy:** Period ও ovulation dates-কে estimates হিসেবে দেখাবে। এগুলো pregnancy prevention বা medical diagnosis-এর বিকল্প নয়।
+
+আরেকটি বিষয়: Cloud Sync এবং subscription entitlement যাচাইয়ের জন্য backend security ঠিকভাবে implement করতে হবে। শুধু Flutter app-এর মধ্যে subscription বা access control রাখবে না।
+
+**পরবর্তী কাজ:** প্রথমে HerCycle-এর সম্পূর্ণ Flutter project skeleton এবং Phase 1-এর runnable code তৈরি করো। এরপর পর্যায়ক্রমে বাকি ফিচারগুলো implement করবে।
