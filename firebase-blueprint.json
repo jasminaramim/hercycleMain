@@ -1,0 +1,217 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile and cycle baseline settings synced optionally for authenticated users.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Optional user display name"
+        },
+        "averageCycleLength": {
+          "type": "integer",
+          "description": "Configured baseline cycle length in days"
+        },
+        "averagePeriodDuration": {
+          "type": "integer",
+          "description": "Configured baseline period duration in days"
+        },
+        "irregularCycle": {
+          "type": "boolean",
+          "description": "Whether user reported irregular cycles"
+        },
+        "languageCode": {
+          "type": "string",
+          "enum": ["en", "bn"],
+          "description": "Preferred application language"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on creation via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on update via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "averageCycleLength",
+        "averagePeriodDuration",
+        "irregularCycle",
+        "languageCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PeriodRecord": {
+      "title": "PeriodRecord",
+      "description": "Logged menstrual period record with optional end date and symptoms.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID"
+        },
+        "startDateIso": {
+          "type": "string",
+          "description": "Calendar start date YYYY-MM-DD"
+        },
+        "endDateIso": {
+          "type": "string",
+          "description": "Optional calendar end date YYYY-MM-DD"
+        },
+        "flowIntensity": {
+          "type": "string",
+          "enum": ["LIGHT", "MEDIUM", "HEAVY", "VERY_HEAVY"]
+        },
+        "painLevel": {
+          "type": "integer",
+          "description": "Pain intensity 0-10"
+        },
+        "symptoms": {
+          "type": "array",
+          "description": "Selected symptom identifiers"
+        },
+        "mood": {
+          "type": "string",
+          "description": "Primary mood identifier"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional personal notes"
+        },
+        "deleted": {
+          "type": "boolean",
+          "description": "Tombstone flag for offline-first sync"
+        },
+        "clientUpdatedAtMs": {
+          "type": "integer",
+          "description": "Client timestamp in epoch millis for conflict resolution"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "startDateIso",
+        "flowIntensity",
+        "painLevel",
+        "symptoms",
+        "mood",
+        "notes",
+        "deleted",
+        "clientUpdatedAtMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Daily health journal record for symptoms, mood, sleep, hydration, and notes.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "dateIso": {
+          "type": "string",
+          "description": "Calendar date YYYY-MM-DD"
+        },
+        "flowIntensity": {
+          "type": "string",
+          "enum": ["NONE", "LIGHT", "MEDIUM", "HEAVY", "VERY_HEAVY"]
+        },
+        "symptoms": {
+          "type": "array"
+        },
+        "mood": {
+          "type": "string"
+        },
+        "painLevel": {
+          "type": "integer"
+        },
+        "energyLevel": {
+          "type": "integer"
+        },
+        "sleepHours": {
+          "type": "number"
+        },
+        "waterGlasses": {
+          "type": "integer"
+        },
+        "discharge": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "clientUpdatedAtMs": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "dateIso",
+        "flowIntensity",
+        "symptoms",
+        "mood",
+        "painLevel",
+        "energyLevel",
+        "sleepHours",
+        "waterGlasses",
+        "discharge",
+        "notes",
+        "deleted",
+        "clientUpdatedAtMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Authenticated user profile and cycle configuration"
+    },
+    "/users/{userId}/periods/{periodId}": {
+      "schema": {
+        "$ref": "#/entities/PeriodRecord"
+      },
+      "description": "User's private menstrual period records"
+    },
+    "/users/{userId}/daily_logs/{logId}": {
+      "schema": {
+        "$ref": "#/entities/DailyLog"
+      },
+      "description": "User's private daily symptom and mood logs"
+    }
+  }
+}
