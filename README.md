@@ -8,6 +8,8 @@ This contains everything you need to run your app locally.
 
 View your app in AI Studio: https://ai.studio/apps/5f6dfbaa-9ead-45a1-99de-c37e971b4d8a
 
+## Run Locally
+
 **Prerequisites:**  [Android Studio](https://developer.android.com/studio)
 
 
@@ -18,4 +20,3 @@ View your app in AI Studio: https://ai.studio/apps/5f6dfbaa-9ead-45a1-99de-c37e9
 5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
 6. Run the app on an emulator or physical device
 7. If you have already published your app in AI Studio, please [request upload key reset](https://support.google.com/googleplay/android-developer/answer/9842756#zippy=%2Crequest-an-upload-key-reset) in Google Play Console.
-"# herCycle" 
